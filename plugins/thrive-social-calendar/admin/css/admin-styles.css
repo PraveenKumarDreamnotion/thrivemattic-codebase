@@ -1,0 +1,34 @@
+.tsc-form-container {
+    max-width: 600px;
+    margin: 20px 0;
+}
+
+.tsc-form-container textarea {
+    width: 100%;
+    min-height: 100px;
+}
+
+.tsc-submit {
+    margin-top: 10px;
+}
+
+.tsc-result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+}
+
+#tsc-api-key-status {
+    margin-top: 10px;
+}
+
+#tsc-api-key-status .notice {
+    margin: 5px 0;
+    padding: 8px 12px;
+}
+
+.tsc-settings-table input[type="password"] {
+    width: 100%;
+    max-width: 400px;
+} 

@@ -1,0 +1,284 @@
+.images-table-container {
+    margin-top: 20px;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+
+.top-controls {
+    padding: 10px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+.select-all-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.select-all-wrapper .checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+}
+
+#bulk-generate-alt-text {
+    white-space: nowrap;
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 40px 200px 1fr 1fr;
+    gap: 20px;
+    padding: 10px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    font-weight: bold;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    grid-column: 1 / 2;
+}
+
+.images-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+.image-item {
+    display: grid;
+    grid-template-columns: 40px 200px 1fr 1fr;
+    gap: 20px;
+    padding: 15px 10px;
+    border-bottom: 1px solid #ddd;
+    align-items: start;
+}
+
+.image-item:last-child {
+    border-bottom: none;
+}
+
+.checkbox-container {
+    position: relative;
+    padding-left: 25px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    background-color: #f5f5f5;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: #2271b1;
+    border-color: #2271b1;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.image-preview img {
+    width: 100%;
+    height: auto;
+    max-width: 200px;
+}
+
+.title-container,
+.alt-text-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+}
+
+.title-field,
+.alt-text-field {
+    width: 100%;
+    min-height: 80px;
+    padding: 8px;
+    margin: 0;
+}
+
+.save-title,
+.generate-alt-text {
+    width: 100%;
+}
+
+.save-icon {
+    position: absolute;
+    right: 10px;
+    margin-top: 5px;
+}
+
+.save-icon.saved {
+    color: #46b450;
+}
+
+.save-icon.error {
+    color: #dc3232;
+}
+.images-table-container ul.page-numbers {
+    display: flex;
+    background: inherit;
+    border: none;
+}
+
+/* Hide image row on Settings page */
+.toplevel_page_ai-alt-text-generator .images-table-container {
+    display: none;
+}
+
+/* Show image row on Generator page */
+.ai-alt-text_page_ai-alt-text-generator-images .images-table-container {
+    display: block;
+    margin-top: 20px;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+
+.button-container {
+    display: flex;
+    gap: 5px;
+}
+
+.generate-alt-text,
+.save-alt-text {
+    flex: 1;
+}
+
+.alt-text-container .save-icon {
+    position: absolute;
+    right: 10px;
+    top: calc(100% - 25px);
+}
+
+/* Media Modal Styles */
+.compat-field-alt {
+    margin-bottom: 15px;
+}
+
+.compat-field-alt th {
+    vertical-align: top;
+    padding-top: 5px;
+}
+
+.compat-field-alt td {
+    width: 100%;
+}
+
+.compat-field-alt .button {
+    margin: 5px 5px 5px 0;
+}
+
+.compat-field-alt input[type="text"] {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.compat-field-alt .generate-alt-text,
+.compat-field-alt .save-alt-text {
+    display: inline-block;
+}
+
+/* Media Grid View Styles */
+.media-frame .generate-alt-text,
+.media-frame .save-alt-text {
+    margin-right: 5px;
+}
+
+.media-frame .alt-text-field {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+/* Save Icon Styles in Media Modal */
+.media-modal .save-icon {
+    position: absolute;
+    right: 10px;
+    margin-top: 5px;
+}
+
+.media-modal .save-icon.saved {
+    color: #46b450;
+}
+
+.media-modal .save-icon.error {
+    color: #dc3232;
+}
+
+/* Loading State */
+.generate-alt-text.loading,
+.save-alt-text.loading {
+    opacity: 0.7;
+    cursor: wait;
+    pointer-events: none;
+}
+
+/* Usage Cost Page Styles */
+.aiatg-usage-cost-container {
+    margin-top: 20px;
+}
+
+.aiatg-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.aiatg-usage-stats {
+    margin: 20px 0;
+}
+
+.aiatg-stat-item {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.aiatg-stat-item label {
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.aiatg-stat-item span {
+    color: #2271b1;
+    font-size: 1.1em;
+}

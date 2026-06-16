@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GA4 Insights Generator - User Guide</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1, h2, h3 {
+            color: #1d2327;
+            margin-top: 2em;
+        }
+        code {
+            background: #f0f0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        .notice {
+            background: #fff8e5;
+            border-left: 4px solid #ffb900;
+            padding: 12px;
+            margin: 1em 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 1em 0;
+        }
+        .steps {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 20px;
+            margin: 1em 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>GA4 Insights Generator - User Guide</h1>
+
+    <h2>Table of Contents</h2>
+    <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#setup">Initial Setup</a></li>
+        <li><a href="#admin-interface">Admin Interface</a></li>
+        <li><a href="#reports">Reports & Insights</a></li>
+        <li><a href="#shortcodes">Using Shortcodes</a></li>
+        <li><a href="#subscribers">Managing Subscribers</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+    </ul>
+
+    <h2 id="overview">Overview</h2>
+    <p>GA4 Insights Generator is a WordPress plugin that connects to your Google Analytics 4 account to generate AI-powered insights about your website's performance. It helps you understand your analytics data better with natural language explanations and actionable recommendations.</p>
+
+    <h2 id="setup">Initial Setup</h2>
+    <div class="steps">
+        <h3>1. API Configuration</h3>
+        <ol>
+            <li>Navigate to "GA4 Insights > Settings" in your WordPress admin panel</li>
+            <li>Enter your OpenAI API key (required for AI insights generation)</li>
+            <li>Configure Google OAuth 2.0 credentials</li>
+        </ol>
+
+        <h3>2. Google Analytics Setup</h3>
+        <ol>
+            <li>Visit the <a href="https://console.cloud.google.com" target="_blank">Google Cloud Console</a></li>
+            <li>Create a new project or select an existing one</li>
+            <li>Enable the Google Analytics Data API</li>
+            <li>Configure the OAuth consent screen:
+                <ul>
+                    <li>Set user type to "External"</li>
+                    <li>Add required app information</li>
+                    <li>Add your domain to authorized domains</li>
+                </ul>
+            </li>
+            <li>Create OAuth 2.0 credentials:
+                <ul>
+                    <li>Application type: Web application</li>
+                    <li>Add authorized redirect URI: <code>[your-site-url]/wp-admin/admin-ajax.php?action=ga4_insights_oauth_callback</code></li>
+                </ul>
+            </li>
+            <li>Copy the Client ID and Client Secret to your plugin settings</li>
+        </ol>
+
+        <h3>3. Report Settings Configuration</h3>
+        <ol>
+            <li><strong>Report Retention (Days)</strong>: Set how long generated reports should be kept in the database (default: 30 days)</li>
+            <li><strong>Report Period For Subscriber (Days)</strong>: Define the default time period for subscriber reports (default: 7 days)</li>
+            <li><strong>Weekly Update Day</strong>: Choose which day of the week to send subscriber reports</li>
+            <li><strong>Weekly Update Time (IST)</strong>: Set the time when reports should be sent (in Indian Standard Time)</li>
+        </ol>
+
+        <h3>4. Brevo Integration Settings</h3>
+        <ol>
+            <li><strong>Sender Email</strong>: Enter the email address that will appear as the sender for report emails</li>
+            <li><strong>Brevo API Key</strong>: Configure your Brevo API key for email delivery</li>
+            <p class="notice">Note: Brevo integration is required for sending email reports to subscribers</p>
+        </ol>
+    </div>
+
+    <h2 id="admin-interface">Admin Interface</h2>
+    <div class="steps">
+        <h3>GA4 Insights Generator Dashboard</h3>
+        <p>The main dashboard shows:</p>
+        <ul>
+            <li>Total Reports Generated</li>
+            <li>Total Users</li>
+            <li>API Configuration Status</li>
+            <li>Quick Actions:
+                <ul>
+                    <li>Configure Settings</li>
+                    <li>View Reports</li>
+                    <li>Shortcode Usage</li>
+                    <li>Documentation Access</li>
+                </ul>
+            </li>
+            <li>Recent Reports Overview</li>
+        </ul>
+
+        <h3>Reports Page</h3>
+        <p>The Reports section displays:</p>
+        <ul>
+            <li>List of all generated reports</li>
+            <li>Report status (Completed/Pending)</li>
+            <li>Generation date and time</li>
+            <li>User email associated with each report</li>
+            <li>Options to view individual reports</li>
+        </ul>
+    </div>
+
+    <h2 id="reports">Reports & Insights</h2>
+    <div class="steps">
+        <h3>Frontend Report Generator</h3>
+        <p>Users can generate reports through the frontend interface which includes:</p>
+        <ul>
+            <li><strong>Overview Section</strong>: Key metrics and performance indicators</li>
+            <li><strong>Traffic Analysis</strong>: Visitor behavior and source analysis</li>
+            <li><strong>AI Insights</strong>: Natural language explanations of trends</li>
+            <li><strong>Performance Metrics</strong>: Detailed analytics data</li>
+            <li><strong>Share Report</strong>: Options to share reports via email</li>
+            <li><strong>Subscribe Form</strong>: "Subscribe for Weekly Updates" option for regular reports</li>
+        </ul>
+
+        <h3>Report Generation Methods</h3>
+        <ol>
+            <li><strong>Automated Weekly Reports</strong>:
+                <ul>
+                    <li>Generated automatically via WordPress cron</li>
+                    <li>Sent based on configured Weekly Update Day and Time</li>
+                    <li>Uses Report Period setting for data range</li>
+                </ul>
+            </li>
+            <li><strong>Manual Report Sending</strong>:
+                <ul>
+                    <li>Available in "GA4 Insights > Subscribers" admin page</li>
+                    <li>Use "Send Report" button to generate and send immediately</li>
+                    <li>Can select specific subscribers or send to all</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <h2 id="shortcodes">Using Shortcodes</h2>
+    <div class="steps">
+        <p>Add GA4 insights to any page or post using these shortcodes:</p>
+
+        <h3>Basic Usage</h3>
+        <code>[ga4_insights]</code>
+
+        <h3>Advanced Usage</h3>
+        <code>[ga4_insights days="30" comparison="true"]</code>
+
+        <h3>Available Parameters</h3>
+        <ul>
+            <li><code>days</code>: Number of days to analyze (1-365, default: 30)</li>
+            <li><code>comparison</code>: Enable period comparison (true/false, default: false)</li>
+        </ul>
+    </div>
+
+    <h2 id="subscribers">Managing Subscribers</h2>
+    <div class="steps">
+        <h3>Subscriber Management</h3>
+        <ul>
+            <li><strong>New Subscriptions</strong>:
+                <ul>
+                    <li>Users subscribe through the frontend "Subscribe for Weekly Updates" form</li>
+                    <li>Form appears below report displays</li>
+                    <li>Requires email confirmation</li>
+                </ul>
+            </li>
+            <li><strong>Admin Controls</strong>:
+                <ul>
+                    <li>View all subscribers in "GA4 Insights > Subscribers"</li>
+                    <li>Configure weekly report schedule</li>
+                    <li>Send manual reports to selected subscribers</li>
+                    <li>Manage subscription status</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+    <div class="steps">
+        <h3>Common Issues</h3>
+        <ul>
+            <li><strong>API Connection Errors</strong>
+                <ul>
+                    <li>Verify API keys are entered correctly</li>
+                    <li>Check Google Cloud Project has necessary APIs enabled</li>
+                    <li>Confirm OAuth 2.0 redirect URI is correctly configured</li>
+                </ul>
+            </li>
+            <li><strong>Report Generation Issues</strong>
+                <ul>
+                    <li>Ensure GA4 property has sufficient data</li>
+                    <li>Check WordPress debug log for specific errors</li>
+                    <li>Verify server meets minimum PHP requirements (7.4+)</li>
+                </ul>
+            </li>
+            <li><strong>Weekly Updates Not Sending</strong>
+                <ul>
+                    <li>Check subscriber email addresses are valid</li>
+                    <li>Verify WordPress cron is functioning</li>
+                    <li>Confirm server email configuration is correct</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd;">
+        <p>For additional support, please contact our support team or visit our website.</p>
+        <p>Version: <?php echo GA4_INSIGHTS_VERSION; ?></p>
+    </footer>
+</body>
+</html> 

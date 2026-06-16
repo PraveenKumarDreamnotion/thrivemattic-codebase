@@ -1,0 +1,261 @@
+/**
+ * AI Share Meta Box Styles
+ *
+ * @package AI_Share
+ * @since 1.0.0
+ */
+
+.ai-share-meta-box {
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.ai-share-field {
+    margin-bottom: 15px;
+}
+
+.ai-share-field:last-child {
+    margin-bottom: 0;
+}
+
+.ai-share-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #23282d;
+}
+
+.ai-share-field input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+.ai-share-field input[type="checkbox"] + label {
+    display: inline;
+    font-weight: normal;
+    margin-bottom: 0;
+}
+
+.ai-share-field textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.ai-share-field textarea:focus {
+    border-color: #0073aa;
+    box-shadow: 0 0 0 1px #0073aa;
+    outline: none;
+}
+
+.ai-share-custom-prompt {
+    margin-top: 10px;
+}
+
+.ai-share-char-count {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #666;
+}
+
+.ai-share-char-count.warning {
+    color: #d98500;
+}
+
+.ai-share-char-count.error {
+    color: #dc3232;
+}
+
+.ai-share-clear-prompt {
+    margin-top: 5px;
+    margin-left: 5px;
+}
+
+.ai-share-preview {
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 3px;
+    border-left: 3px solid #0073aa;
+}
+
+.ai-share-preview label {
+    color: #0073aa;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.ai-share-preview-content p {
+    margin: 0;
+    color: #666;
+    font-style: italic;
+}
+
+.ai-share-stats {
+    background: #f0f6fc;
+    padding: 10px;
+    border-radius: 3px;
+    border-left: 3px solid #00a32a;
+}
+
+.ai-share-stats h4 {
+    margin: 0 0 8px 0;
+    color: #00a32a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ai-share-stats .stat-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 12px;
+}
+
+.ai-share-stats .stat-item:last-child {
+    margin-bottom: 0;
+}
+
+.ai-share-stats .stat-label {
+    color: #666;
+}
+
+.ai-share-stats .stat-value {
+    font-weight: 600;
+    color: #00a32a;
+}
+
+.ai-share-help {
+    background: #fff8e5;
+    padding: 10px;
+    border-radius: 3px;
+    border-left: 3px solid #d98500;
+}
+
+.ai-share-help p {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.ai-share-help p:first-child {
+    margin-bottom: 5px;
+}
+
+.ai-share-help p strong {
+    color: #d98500;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 782px) {
+    .ai-share-meta-box {
+        padding: 8px;
+    }
+    
+    .ai-share-field textarea {
+        min-height: 60px;
+    }
+    
+    .ai-share-stats .stat-item {
+        flex-direction: column;
+        margin-bottom: 8px;
+    }
+    
+    .ai-share-stats .stat-value {
+        margin-top: 2px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .ai-share-meta-box {
+        background: #1e1e1e;
+        border-color: #3c434a;
+    }
+    
+    .ai-share-field label {
+        color: #f0f0f1;
+    }
+    
+    .ai-share-field textarea {
+        background: #2c3338;
+        border-color: #3c434a;
+        color: #f0f0f1;
+    }
+    
+    .ai-share-field textarea:focus {
+        border-color: #72aee6;
+        box-shadow: 0 0 0 1px #72aee6;
+    }
+    
+    .ai-share-preview {
+        background: #2c3338;
+        border-left-color: #72aee6;
+    }
+    
+    .ai-share-preview label {
+        color: #72aee6;
+    }
+    
+    .ai-share-preview-content p {
+        color: #a0a5aa;
+    }
+    
+    .ai-share-stats {
+        background: #1e1e1e;
+        border-left-color: #00a32a;
+    }
+    
+    .ai-share-stats .stat-label {
+        color: #a0a5aa;
+    }
+    
+    .ai-share-help {
+        background: #2c3338;
+        border-left-color: #dba617;
+    }
+    
+    .ai-share-help p {
+        color: #a0a5aa;
+    }
+    
+    .ai-share-help p strong {
+        color: #dba617;
+    }
+    
+    .ai-share-char-count {
+        color: #a0a5aa;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .ai-share-meta-box {
+        border-width: 2px;
+    }
+    
+    .ai-share-field textarea {
+        border-width: 2px;
+    }
+    
+    .ai-share-preview,
+    .ai-share-stats,
+    .ai-share-help {
+        border-left-width: 4px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .ai-share-meta-box * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

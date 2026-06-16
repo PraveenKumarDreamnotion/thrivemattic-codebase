@@ -1,0 +1,368 @@
+<?php
+/**
+ * Template Name: tm Podcast Landing Page
+ */
+get_header();
+?>
+
+<style>
+/* =========================
+   SHARED BASE (MATCHES RESEARCH LP)
+========================= */
+
+
+/* =========================
+   PODCAST HERO
+========================= */
+
+
+.tm-podcast-hero__wrap {
+  display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+/* .tm-podcast-icon {
+  width: 64px;
+  height: 64px;
+} */
+
+
+/* =========================
+   EPISODES
+========================= */
+.tm-episodes {
+  padding-top: 32px;
+}
+
+.tm-episode-card {    
+  background-color: #FFFFFF;
+    border-radius: 6px 6px 6px 6px;
+    overflow: hidden;
+    border-width: 1px;
+    border-color: #FFFFFF;
+    padding-top: 30px;
+    padding-right: 30px;
+    padding-bottom: 30px;
+    padding-left: 30px;
+    box-shadow: 0px 24px 72px -12px rgba(0, 0, 0, 0.12);
+    position: relative;
+}
+
+.tm-episode-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    
+}
+.tm-episode_thumnail {
+    position: relative;
+}
+
+.tm-episode-content p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.tm-episode-meta {
+  font-size: 13px;
+  color: #64748b;
+    position: absolute;
+    right: 15px;
+    bottom: -20px;
+}
+
+.tm-episode-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+    padding: 0px 12px;
+    border-radius: 10px;
+  font-size: 13px;
+  border: 1px solid #e5e7eb;
+  text-decoration: none;
+  color: #0f172a;
+  margin-right: 8px;
+}
+
+.tm-episode-actions a:hover {
+  background: #f8fafc;
+}
+
+/* =========================
+   SUBSCRIBE
+========================= */
+.tm-podcast-subscribe {
+    text-align: center;
+    padding-top: 80px;
+}
+
+.container {
+  max-width: 1280px; 
+  margin: 0 auto;
+}
+.tm-podcast-hero {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+.tm-podcast-hero__wrap h1 {
+    margin: 0px !important;
+}
+.tm-episodes {
+    padding-top: 45px;
+    padding-bottom: 80px;
+    background: #f8fafc;
+}
+.tm-episodes h3 {
+    margin-top: 0px !important;
+}
+input.wpcf7-form-control.wpcf7-submit {
+    background-color: #8c52ff;
+    color: #fff !important;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px !important;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+form.wpcf7-form p {
+    padding-bottom: 0px !important;
+}
+.tm-episodes_start {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 45px;
+}
+.tm-episodes_start article.tm-episode-card {
+    width: 30%;
+}
+.tm-episode-content {
+    margin-top: 20px;
+}
+.tm-podcast-hero_inner {
+    display: flex;
+    gap: 45px;
+    align-items: center;
+}
+.tm-episodes h2 {
+    margin-bottom: 45px !important;
+}
+@media (max-width: 1300px) {
+  .container {
+    max-width: 95% !important;
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media screen and (max-width: 1024px) {
+  .tm-podcast-hero_inner {
+    display: block;
+}
+.tm-podcast-hero {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+/* .tm-podcast-icon {
+    width: 48px;
+    height: 48px;
+} */
+.tm-podcast-hero__wrap h1 {
+    padding: 0px !important;
+}
+.tm-podcast-hero__wrap {
+    margin-bottom: 20px;
+}
+.tm-episodes {
+    padding-top: 60px;
+    padding-bottom: 60px;
+ }
+ .tm-episodes h2 {
+    margin: 0px !important;
+}
+.tm-episodes h3 {
+    padding: 0px !important;
+}
+.tm-podcast-subscribe
+{
+    padding-top: 60px;
+}
+.tm-episodes_start article.tm-episode-card {
+    width: 46%;
+}
+}
+@media (max-width: 768px) {
+.tm-episodes_start article.tm-episode-card {
+    width: 100%;
+}
+  .tm-podcast-hero h1 {
+    font-size: 32px;
+  }
+
+  .tm-episode-card {
+    flex-direction: column;
+  }
+  .tm-podcast-hero {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+    .tm-episodes {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+    .tm-podcast-subscribe {
+        padding-top: 45px;
+    }
+    .tm-episodes h2 {
+        padding-bottom: 20px;
+    }
+    
+.tm-podcast-hero__wrap {
+    justify-content: center;
+}
+}
+</style>
+
+<main class="tm-podcast">
+
+  <!-- HERO -->
+  <section class="tm-podcast-hero">
+    <div class="container">
+    <div class="tm-podcast-hero_inner">
+      <div class="tm-podcast-hero_inner_left">
+      <div class="tm-podcast-hero__wrap">
+        <img class="tm-podcast-icon"
+             src="<?php the_field('hero_logo'); ?>"
+             alt="Podcast Icon">
+
+          <!-- <h1><?php //the_field('hero_title'); ?></h1> -->
+      </div>
+      <div class="tm-podcast-hero_description">
+      <p><?php the_field('hero_description'); ?></p>
+      </div>
+      </div>
+      <div class="tm-podcast-hero_inner_right">
+        <?php if (have_rows('episodes')): ?>
+    <?php while (have_rows('episodes')): the_row(); ?>
+
+            <div class="tm-episode_thumnail">
+                <img class="tm-episode-image"
+                     src="<?php the_sub_field('episode_thumbnail'); ?>"
+                     alt="">
+
+                <?php if (get_sub_field('watch_url')): ?>
+                    <a href="<?php the_sub_field('watch_url'); ?>" target="_blank">
+                        <img class="tm-episode-icon"
+                             src="/wp-content/themes/generatepress_child/assets/images/episode_icon.png"
+                             alt="">
+                    </a>
+                <?php endif; ?>
+
+            </div>
+
+        <?php break; // stop after first episode ?>
+    <?php endwhile; ?>
+<?php endif; ?>
+
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- EPISODES -->
+  <section class="tm-episodes">
+    <div class="container">
+      <h2>Episodes</h2>
+<div class="tm-episodes_start">
+  <?php reset_rows(); ?>
+
+     <?php if (have_rows('episodes')): ?>
+    <?php while (have_rows('episodes')): the_row(); ?>
+
+          <article class="tm-episode-card">
+<div class="tm-episode_thumnail">
+<img class="tm-episode-image"
+             src="<?php the_sub_field('episode_thumbnail'); ?>"
+                   alt="">
+                   
+                <?php if (get_sub_field('watch_url')): ?>
+                  <a href="<?php the_sub_field('watch_url'); ?>" target="_blank"><img class="tm-episode-icon"
+             src="/wp-content/themes/generatepress_child\assets\images\episode_icon.png"
+                   alt=""></a>
+                <?php endif; ?>
+
+                <div class="tm-episode-meta">
+                <?php
+$duration = get_sub_field('episode_duration');
+if ($duration) {
+  $parts = explode(':', $duration);
+  if (count($parts) >= 2) {
+    $hours = (int) $parts[0];
+    $mins = (int) $parts[1];
+    $secs = isset($parts[2]) ? (int) $parts[2] : 0;
+    $totalSeconds = ($hours * 3600) + ($mins * 60) + $secs;
+    $totalMinutes = ($hours * 60) + $mins;
+    if ($totalMinutes > 0) {
+      echo esc_html($totalMinutes . ' min');
+    } else {
+      echo esc_html($totalSeconds . ' sec');
+    }
+  }
+}
+?>
+
+              </div>
+              
+</div>
+
+            <div class="tm-episode-content">
+              <h3><?php the_sub_field('episode_title'); ?></h3>
+              <p><?php the_sub_field('episode_description'); ?></p>
+
+              
+
+              <div class="tm-episode-actions">
+                <?php if (get_sub_field('listen_url')): ?>
+                  <a href="<?php the_sub_field('listen_url'); ?>" target="_blank">🎧 &nbsp; Listen</a>
+                <?php endif; ?>
+
+                <?php if (get_sub_field('watch_url')): ?>
+                  <a href="<?php the_sub_field('watch_url'); ?>" target="_blank">▶ &nbsp; Watch</a>
+                <?php endif; ?>
+              </div>
+            </div>
+          </article>
+
+        <?php endwhile; ?>
+      <?php endif; ?>
+</div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIBE -->
+  <section class="tm-podcast-subscribe" style="max-width: 800px;margin: auto;">
+    <div class="container">
+    <img src="/wp-content/themes/generatepress_child/assets/images/headphones.png" alt="">
+      <h2>Subscribe & Stay Updated</h2>
+      <p>
+        Get notified when new episodes are released.
+        Join higher education marketing professionals who tune in weekly.
+      </p>
+
+      <?php echo do_shortcode('[contact-form-7 id="35e4063" title="Subscribe – tm Research / Podcast"]'); ?>
+    </div>
+  </section>
+
+</main>
+
+<?php get_footer(); ?>

@@ -1,0 +1,525 @@
+.ai-title-meta-notice {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border-left: 4px solid #646970;
+}
+
+.ai-title-meta-notice p {
+    margin: 0;
+    font-style: italic;
+    color: #646970;
+}
+
+.ai-title-meta-footer {
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #ccc;
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+}
+
+.ai-title-meta-footer a {
+    color: #0073aa;
+    text-decoration: none;
+}
+
+.ai-title-meta-footer a:hover {
+    color: #00a0d2;
+}
+
+/* Error Popup Styles */
+.ai-title-meta-popup {
+    display: none;
+    position: fixed;
+    z-index: 999999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.ai-title-meta-popup-content {
+    position: relative;
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.ai-title-meta-close {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.ai-title-meta-close:hover {
+    color: #000;
+}
+
+/* Generated Content Styles */
+.ai-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    padding: 10px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.ai-option label {
+    flex-grow: 1;
+}
+
+.ai-option:hover {
+    background: #f0f0f0;
+}
+
+.ai-option input[type="radio"] {
+    margin-right: 10px;
+}
+
+.ai-error {
+    color: #dc3232;
+    font-style: italic;
+}
+
+/* Loading State */
+#generate_ai_title_meta:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Meta Box Styles */
+.ai-title-meta-container {
+    padding: 10px;
+}
+
+#ai_title_meta_keyword {
+    width: 100%;
+    margin: 10px 0;
+}
+
+#ai_generated_content {
+    margin-top: 20px;
+}
+
+.button {
+    margin: 10px 0;
+}
+
+.ai-title-meta-popup .type-error h3 {
+    color: #dc3232;
+}
+
+.ai-title-meta-popup .type-warning h3 {
+    color: #ffb900;
+}
+
+.ai-title-meta-popup .type-info h3 {
+    color: #00a0d2;
+}
+
+.ai-title-meta-popup .type-error {
+    border-left: 4px solid #dc3232;
+}
+
+.ai-title-meta-popup .type-warning {
+    border-left: 4px solid #ffb900;
+}
+
+.ai-title-meta-popup .type-info {
+    border-left: 4px solid #00a0d2;
+}
+
+.saved-content {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.saved-item {
+    padding: 10px;
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 3px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.saved-item:empty::after {
+    content: 'None saved';
+    color: #666;
+    font-style: italic;
+}
+
+.save-title,
+.save-description {
+    background: #2271b1;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.save-title:hover,
+.save-description:hover {
+    background: #135e96;
+}
+
+.save-title:disabled,
+.save-description:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.ai-title-meta-popup-content.success {
+    border-left: 4px solid #00a32a;
+}
+
+.ai-title-meta-popup-content.success h3 {
+    color: #00a32a;
+}
+
+.saved-state {
+    background-color: #00a32a !important;
+    color: #fff !important;
+}
+
+.ai-status-select {
+    margin-right: 5px;
+}
+
+.ai-confirm-status {
+    padding: 2px 8px !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
+.generate-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 200px;
+}
+
+.generate-content-wrapper .ai-keyword-input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.generate-content-wrapper .ai-generate-content {
+    width: 100%;
+    text-align: center;
+    background-color: #2271b1;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.generate-content-wrapper .ai-generate-content:hover {
+    background-color: #135e96;
+}
+
+.generate-content-wrapper .ai-generate-content:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+#ai-generate-modal .ai-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    padding: 8px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#ai-generate-modal .ai-option label {
+    flex: 1;
+    margin: 0;
+}
+
+#ai-generate-modal .save-option {
+    background: #2271b1;
+    color: #fff;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+#ai-generate-modal .save-option:hover {
+    background: #135e96;
+}
+
+#ai-generate-modal .save-option:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* List Table Styles */
+.wp-list-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* Column widths */
+.column-cb {
+    width: 30px !important;
+}
+
+.column-title {
+    width: 15% !important;
+}
+
+.column-post_type {
+    width: 8% !important;
+    min-width: 100px !important;
+}
+
+.column-ai_title,
+.column-yoast_title,
+.column-ai_description,
+.column-yoast_meta {
+    width: 15% !important;
+    min-width: 200px !important;
+}
+
+.column-title_status,
+.column-meta_status {
+    width: 10% !important;
+    min-width: 120px !important;
+}
+
+.column-date {
+    width: 8% !important;
+    min-width: 80px !important;
+}
+
+/* Content cells with line clamping */
+.column-ai_title > *,
+.column-yoast_title > *,
+.column-ai_description > *,
+.column-yoast_meta > * {
+    display: -webkit-box;
+    display: -moz-box;
+    display: box;
+    -webkit-line-clamp: 3;
+    -moz-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    -moz-box-orient: vertical;
+    box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 4.5em;
+}
+
+/* Yoast columns styling */
+.column-yoast_title,
+.column-yoast_meta {
+    background-color: #f8f9fa;
+    border-left: 1px solid #e2e4e7;
+}
+
+/* Make table scrollable horizontally */
+@media screen and (max-width: 1400px) {
+    .wp-list-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Ensure table header stays visible */
+.wp-list-table thead th {
+    position: sticky;
+    top: 32px;
+    background: #fff;
+    z-index: 1;
+}
+
+/* Export button styling */
+.export-csv {
+    margin: 1px 8px 0 0 !important;
+    float: right;
+}
+
+.tablenav.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tablenav .actions {
+    padding: 0;
+    margin: 0;
+}
+
+.saved-content-editor {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    resize: vertical;
+}
+
+.update-saved-content {
+    position: absolute;
+    right: 0;
+    bottom: -30px;
+}
+
+.saved-item {
+    margin-bottom: 35px;
+}
+
+.ai-content-wrapper {
+    position: relative;
+    padding-bottom: 30px;
+    margin-bottom: 10px;
+}
+
+.ai-content-editor {
+    width: 100%;
+    min-height: 60px;
+    padding: 8px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    resize: vertical;
+    margin: 0;
+}
+
+.update-ai-content {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    font-size: 12px !important;
+    height: 24px !important;
+    line-height: 22px !important;
+    margin: 0 !important;
+}
+
+/* Adjust the column widths to accommodate the new editors */
+.column-ai_title,
+.column-ai_description {
+    width: 20% !important;
+    min-width: 250px !important;
+    padding-bottom: 10px !important;
+}
+
+/* Remove any conflicting styles */
+.wp-list-table td {
+    padding: 8px;
+    vertical-align: top;
+}
+
+.alignleft.actions select {
+    margin-right: 8px;
+    min-width: 150px;
+}
+
+.wp-list-table tr.hidden {
+    display: none;
+}
+
+.no-data-message td {
+    background-color: #f8f8f8;
+    color: #666;
+    font-style: italic;
+    border-bottom: 1px solid #e1e1e1;
+}
+
+/* Add these styles for the current status display */
+.current-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.current-status.status-pending {
+    background-color: #f0f0f1;
+    color: #50575e;
+}
+
+.current-status.status-approved {
+    background-color: #00a32a;
+    color: #fff;
+}
+
+.current-status.status-rejected {
+    background-color: #d63638;
+    color: #fff;
+}
+
+/* Loader Styles */
+.ai-title-meta-loader {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.ai-title-meta-loader-content {
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.ai-title-meta-spinner {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #2271b1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 10px;
+}
+
+.ai-title-meta-loader-text {
+    color: #2271b1;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
